@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS OS</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <div class="logo">⬡ NEXUS OS</div>
+  <p class="online">System online</p>
+  <nav><a href="#terminal">Terminal</a><a href="#files">File System</a><a href="#commands">Commands</a><a href="#about">About</a></nav>
+  <p class="status">Kernel: virtual<br>Storage: memory<br>Network: not used by shell</p>
+</aside>
+<main>
+  <header>
+    <div><h1>NEXUS TERMINAL</h1><p>Your gateway to the digital universe</p></div>
+    <div><p class="online">Online</p><time id="clock"></time></div>
+  </header>
+  <ul class="stats">
+    <li>Commands executed<b id="stat-cmd"></b></li>
+    <li>Files created<b id="stat-files"></b></li>
+    <li>Current directory<b id="stat-dir"></b></li>
+    <li>System uptime<b id="uptime"></b></li>
+    <li>Discoveries<b id="stat-found"></b></li>
+  </ul>
+  <div class="grid">
+    <section id="terminal" class="panel">
+      <div class="bar"><i></i><i></i><i></i><span>visitor@nexus</span><button id="clear">Clear terminal</button></div>
+      <div id="output" role="log" aria-live="polite"></div>
+      <label class="entry"><span id="prompt"></span><input id="input" maxlength="1000" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"></label>
+      <div id="quick"></div>
+    </section>
+    <section id="files" class="panel">
+      <h2>File system</h2><p id="cwd"></p><div id="tree"></div>
+      <h3 id="preview-name">Select a file</h3><pre id="preview-text"></pre>
+    </section>
+  </div>
+  <section id="commands" class="panel"><h2>Commands</h2><dl id="reference"></dl></section>
+  <section id="about" class="panel"><h2>About</h2><p>An educational terminal simulator. Every file lives in JavaScript memory and resets on reload. No real system commands ever run.</p></section>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
